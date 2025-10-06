@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced ::before & ::after Animations</title>
+<style>
+  body {
+    font-family: sans-serif;
+    padding: 20px;
+    background: #f0f0f0;
+  }
+
+  h2 { margin-top: 40px; }
+
+  .box {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: #4caf50;
+    margin: 20px;
+    display: inline-block;
+    text-align: center;
+    line-height: 150px;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* 1. Animated glowing border */
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #ff6f61, #2196f3, #fbc015);
+    background-size: 600% 600%;
+    animation: glow 3s linear infinite;
+  }
+
+  @keyframes glow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* 2. Text highlight on hover */
+  .highlight-hover::before {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 100%;
+    top: 0; left: 0;
+    background: rgba(255,255,0,0.3);
+    transition: width 0.5s;
+    z-index: 1;
+  }
+
+  .highlight-hover:hover::before {
+    width: 100%;
+  }
+
+  /* 3. Animated down arrow scroll hint */
+  .scroll-arrow::after {
+    content: '⬇';
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateX(-50%) translateY(0); }
+    100% { transform: translateX(-50%) translateY(20px); }
+  }
+
+  /* 4. Floating particles */
+  .floating::before {
+    content: '⚡';
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    font-size: 20px;
+    animation: float1 2s ease-in-out infinite alternate;
+  }
+  .floating::after {
+    content: '💧';
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    font-size: 20px;
+    animation: float2 3s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes float1 { 0% { transform: translateY(0); } 100% { transform: translateY(30px); } }
+  @keyframes float2 { 0% { transform: translateY(0); } 100% { transform: translateY(-30px); } }
+
+  /* 5. Animated overlay mask */
+  .overlay-mask::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    background: rgba(0,0,0,0.3);
+    animation: overlayAnim 3s infinite alternate;
+  }
+
+  @keyframes overlayAnim {
+    0% { background: rgba(0,0,0,0.1); }
+    50% { background: rgba(0,0,0,0.6); }
+    100% { background: rgba(0,0,0,0.1); }
+  }
+
+  /* 6. Notification badge */
+  .notification::after {
+    content: '';
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 15px; height: 15px;
+    background: red;
+    border-radius: 50%;
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0.6; }
+  }
+
+  /* 7. Glitch text effect */
+  .glitch {
+    position: relative;
+    color: white;
+    font-size: 20px;
+  }
+
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    color: #ff00c8;
+    clip: rect(0, 150px, 50px, 0);
+    animation: glitchAnim 2s infinite linear alternate-reverse;
+  }
+
+  .glitch::after {
+    color: #00fff9;
+    clip: rect(50px, 150px, 100px, 0);
+    animation-delay: 0.5s;
+  }
+
+  @keyframes glitchAnim {
+    0% { transform: translate(0,0); }
+    20% { transform: translate(-5px,5px); }
+    40% { transform: translate(5px,-5px); }
+    60% { transform: translate(-5px,5px); }
+    80% { transform: translate(5px,-5px); }
+    100% { transform: translate(0,0); }
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Advanced CSS ::before & ::after Animations</h1>
+
+<h2>1. Animated Glowing Border</h2>
+<div class="box glow-border">Glow</div>
+
+<h2>2. Text Highlight on Hover</h2>
+<div class="box highlight-hover">Hover Me</div>
+
+<h2>3. Scroll Arrow</h2>
+<div class="box scroll-arrow">Scroll</div>
+
+<h2>4. Floating Particles</h2>
+<div class="box floating">Float</div>
+
+<h2>5. Overlay Mask Animation</h2>
+<div class="box overlay-mask">Overlay</div>
+
+<h2>6. Notification Badge</h2>
+<div class="box notification">Notify</div>
+
+<h2>7. Glitch Text Effect</h2>
+<div class="box glitch" data-text="GLITCH">GLITCH</div>
+
+</body>
+</html>

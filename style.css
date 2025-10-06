@@ -1,0 +1,169 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    outline: none;
+    list-style: none;
+    word-wrap: break-word;
+}
+body {
+    color: red;
+    line-height: 1.5;
+    font-weight: 400;
+    font-size: 16px;
+    font-family: 'Times New Roman', Times, serif;
+    overflow-x: hidden;
+}
+
+
+/* 2️⃣ CSS Approach (Responsive & Width Calculation) */
+
+/* option-1  */
+
+/* Option 1: Using max-width + auto margin (Centering & Responsive) */
+
+/* .container {
+    max-width: 1296px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.box {
+    padding: 0 20px;
+    background: red;
+    flex: 1;
+    text-align: center;
+} */
+
+/* Explainations:- */
+/* max-width: 1200px → container ka max size limit
+
+margin: 0 auto → horizontal centering
+
+padding: 0 20px → dono sides se spacing
+
+flex: 1 → boxes equal width
+
+gap: 20px → spacing between boxes */
+
+
+/* option-2 */
+
+/* Option 2: Using calc() for exact width
+
+Agar tum container ke andar dono side se exact spacing rakhna chahte ho: */
+
+
+/* .container {
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.box {
+    width: calc(50% - 10px);
+    background: black;
+    text-align: center;
+    padding: 0 20px;
+} */
+
+/* Explanation:
+
+calc(50% - 10px) → 2 boxes ke beech 20px gap ko equally minus kiya
+
+Responsive: jab screen choti ho → boxes automatically adjust ho jate hain (flex + calc) */
+
+
+/* Option 3: Fully Responsive (Mobile Friendly) */
+/* 
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.box {
+    flex: 1 1 300px;
+    text-align: center;
+    background: green;
+    padding: 20px;
+} */
+
+
+/* example 2 css */
+
+.container {
+    display: flex;
+    padding: 100px 20px 100px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.box {
+    display: flex;
+    gap: 20px;
+    flex: 1 1 300px;
+    padding: 20px;
+    background: #6c746c;
+    text-align: center;
+    flex-wrap: wrap;
+}
+.inner {
+    display: flex;
+    gap: 20px;
+    flex: 1 1 300px;                /* aur iski jagah hum yeh bhi use kr sakte hai  flex: 1 1 calc(50% - 300px) */
+    padding: 20px;
+    background: #d7f5d7;
+    text-align: center;
+}
+
+/* for responsiveness */
+
+@media (max-width: 600px) {
+    .inner {
+        flex: 1 1 100%;
+    }
+}
+
+/* Real Life Example (Card with Image + Long Content) */
+
+.card {
+    padding: 0 20px;
+    margin-top: 50px;
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+.card img {
+    /* height: 300px; */
+    object-fit: cover;
+}
+.card-content {
+    flex: 1;
+}
+
+/* main header  */
+
+header.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    color: red;
+    z-index: 9999;
+    background-color: #6c746c;
+}
+.Hleft a {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.Hmenu .navlinks  {
+   display: flex;
+   align-items: center;
+   gap: 20px;
+}

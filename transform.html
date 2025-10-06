@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Transform Translate Tasks</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #fbc015;
+      margin: 20px;
+      display: inline-block;
+      text-align: center;
+      line-height: 100px;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    /* 1. Basic translate */
+    .translate-basic {
+      transform: translate(50px, 30px);
+    }
+
+    /* 2. X axis only */
+    .translate-x {
+      transform: translateX(100px);
+    }
+
+    /* 2. Y axis only */
+    .translate-y {
+      transform: translateY(50px);
+    }
+
+    /* 3. Percentage based translate */
+    .translate-percent {
+      transform: translate(50%, 50%);
+      background: #e67225;
+    }
+
+    /* 4. Centering with translate */
+    .center-container {
+      position: relative;
+      height: 200px;
+      background: #040a1d;
+    }
+
+    .center-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fbc015;
+    }
+
+    /* 5. Hover animation */
+    .hover-box {
+      transition: transform 0.5s;
+    }
+
+    .hover-box:hover {
+      transform: translateY(-50px);
+    }
+
+    /* 6. Chained transforms */
+    .chained {
+      transform: translateX(50px) rotate(15deg);
+      background: #ff6f61;
+    }
+
+    /* 7. Staggered translate multiple elements */
+    .stagger-container {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .stagger-box:nth-child(1) { transform: translateX(0); background: #4caf50; }
+    .stagger-box:nth-child(2) { transform: translateX(20px); background: #2196f3; }
+    .stagger-box:nth-child(3) { transform: translateX(40px); background: #ff5722; }
+
+    /* 8. Translate with viewport */
+    .viewport-box {
+      transform: translate(50vw, 50vh);
+      background: #9c27b0;
+      color: white;
+    }
+
+    /* 9. Animation left to right */
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(300px); }
+    }
+
+    .animated-box {
+      animation: slide 2s infinite alternate;
+      background: #ff9800;
+      color: white;
+    }
+
+    /* 10. Translate + scale on hover */
+    .hover-scale {
+      transition: transform 0.5s;
+    }
+
+    .hover-scale:hover {
+      transform: translate(30px, 30px) scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS Transform: Translate Tasks</h1>
+
+  <h2>1. Basic translate (50px right, 30px down)</h2>
+  <div class="box translate-basic">Box 1</div>
+
+  <h2>2. Translate X only (100px)</h2>
+  <div class="box translate-x">Box 2</div>
+
+  <h2>2. Translate Y only (50px)</h2>
+  <div class="box translate-y">Box 3</div>
+
+  <h2>3. Percentage based translate (50%, 50%)</h2>
+  <div class="box translate-percent">Box 4</div>
+
+  <h2>4. Centering with translate</h2>
+  <div class="center-container">
+    <div class="box center-box">Center</div>
+  </div>
+
+  <h2>5. Hover animation (move up on hover)</h2>
+  <div class="box hover-box">Hover Me</div>
+
+  <h2>6. Chained transforms (translateX + rotate)</h2>
+  <div class="box chained">Rotate</div>
+
+  <h2>7. Staggered translate multiple elements</h2>
+  <div class="stagger-container">
+    <div class="box stagger-box">1</div>
+    <div class="box stagger-box">2</div>
+    <div class="box stagger-box">3</div>
+  </div>
+
+  <h2>8. Translate with viewport (50vw, 50vh)</h2>
+  <div class="box viewport-box">Viewport</div>
+
+  <h2>9. Animation left to right</h2>
+  <div class="box animated-box">Slide</div>
+
+  <h2>10. Translate + scale on hover</h2>
+  <div class="box hover-scale">Hover Scale</div>
+
+</body>
+</html>

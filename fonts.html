@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Examples - Google, Local, System</title>
+
+<!-- 1. Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+  /* 2. Local Font */
+  @font-face {
+    font-family: 'MyCustomFont';
+    src: url('fonts/MyCustomFont.woff2') format('woff2'),
+         url('fonts/MyCustomFont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  /* 3. Global styles */
+  body {
+    font-family: 'Roboto', Arial, sans-serif; /* Google Font fallback system fonts */
+    padding: 20px;
+    background: #f0f0f0;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive; /* Google script font */
+    font-weight: 400;
+    font-style: normal;
+    font-size: 48px;
+    color: #2196f3;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'MyCustomFont', sans-serif; /* Local Font */
+    font-weight: normal;
+    font-size: 36px;
+    margin-top: 40px;
+    color: #ff5722;
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* 4. Italic and bold example */
+  .italic-text {
+    font-style: italic;
+  }
+
+  .bold-text {
+    font-weight: 700;
+  }
+
+  /* 5. Hover effects */
+  .hover-effect {
+    transition: all 0.3s ease;
+  }
+  .hover-effect:hover {
+    color: #fbc015;
+    transform: scale(1.05);
+  }
+
+</style>
+</head>
+<body>
+
+<h1 class="hover-effect">Google Font: Pacifico</h1>
+<p>This paragraph is using <strong>Roboto</strong> Google Font as body font. It also demonstrates <span class="italic-text">italic</span> and <span class="bold-text">bold</span> text styling.</p>
+
+<h2 class="hover-effect">Local Font Example: MyCustomFont</h2>
+<p>This text is using a <strong>local font</strong> with fallback to sans-serif.</p>
+
+<h2 class="hover-effect">System Font Example</h2>
+<p style="font-family: 'Courier New', Courier, monospace;">This paragraph is using system font 'Courier New'. Hover over headings to see the effect.</p>
+
+</body>
+</html>

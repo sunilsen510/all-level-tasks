@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Interactive CSS Masking</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+
+  h2 { margin-top: 40px; }
+
+  .mask-box {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #2196f3;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    line-height: 200px;
+  }
+
+  /* 1. Corner Reveal on Hover */
+  .corner-reveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+    transition: clip-path 0.5s ease-in-out;
+  }
+  .corner-reveal:hover img {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* 2. Circular Loading Mask Animation */
+  .circle-load::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    clip-path: circle(50% at 50% 50%);
+    animation: spin 2s linear infinite;
+  }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  /* 3. Text Slide Reveal */
+  .text-slide {
+    font-size: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .text-slide::before {
+    content: '';
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: -100%;
+    background: #2196f3;
+    transition: left 0.5s ease;
+  }
+  .text-slide:hover::before {
+    left: 0;
+  }
+
+  /* 4. Image Split Reveal */
+  .split-reveal {
+    position: relative;
+  }
+  .split-reveal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .split-reveal::before, .split-reveal::after {
+    content: '';
+    position: absolute;
+    width: 50%; height: 100%;
+    top: 0;
+    background: #000;
+    transition: transform 0.5s ease;
+  }
+  .split-reveal::before { left: 0; transform: translateX(0); }
+  .split-reveal::after { right: 0; transform: translateX(0); }
+  .split-reveal:hover::before { transform: translateX(-100%); }
+  .split-reveal:hover::after { transform: translateX(100%); }
+
+  /* 5. Diagonal Mask Animation */
+  .diagonal-mask img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+    transition: clip-path 0.5s ease;
+  }
+  .diagonal-mask:hover img {
+    clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 100%);
+  }
+
+  /* 6. Morphing Shapes */
+  .morph-mask img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: circle(50% at 50% 50%);
+    transition: clip-path 0.6s ease;
+  }
+  .morph-mask:hover img {
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  }
+
+  /* 7. Gradient Mask Animation */
+  .gradient-mask img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, black 50%, transparent 80%);
+    mask-image: linear-gradient(90deg, transparent 20%, black 50%, transparent 80%);
+    -webkit-mask-size: 200% 100%;
+    mask-size: 200% 100%;
+    animation: maskMove 3s linear infinite;
+  }
+  @keyframes maskMove {
+    0% { -webkit-mask-position: 0% 0%; mask-position: 0% 0%; }
+    100% { -webkit-mask-position: 100% 0%; mask-position: 100% 0%; }
+  }
+
+  /* 8. Parallax Mask Effect */
+  .parallax-mask {
+    position: relative;
+    background: url('https://via.placeholder.com/200') no-repeat center/cover;
+    width: 200px; height: 200px;
+    overflow: hidden;
+  }
+  .parallax-mask::before {
+    content: '';
+    position: absolute;
+    width: 120%; height: 120%;
+    top: -10%; left: -10%;
+    background: rgba(0,0,0,0.2);
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 0% 100%);
+    transition: transform 0.5s;
+  }
+  .parallax-mask:hover::before {
+    transform: translate(20px, 20px);
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Advanced Interactive Masking Examples</h1>
+
+<h2>1. Corner Reveal on Hover</h2>
+<div class="mask-box corner-reveal">
+  <img src="https://via.placeholder.com/200" alt="Corner Reveal">
+</div>
+
+<h2>2. Circular Loading Mask Animation</h2>
+<div class="mask-box circle-load">Loading</div>
+
+<h2>3. Text Slide Reveal</h2>
+<div class="mask-box text-slide">Hover Text</div>
+
+<h2>4. Image Split Reveal</h2>
+<div class="mask-box split-reveal">
+  <img src="https://via.placeholder.com/200" alt="Split Reveal">
+</div>
+
+<h2>5. Diagonal Mask Animation</h2>
+<div class="mask-box diagonal-mask">
+  <img src="https://via.placeholder.com/200" alt="Diagonal Mask">
+</div>
+
+<h2>6. Morphing Shapes Mask</h2>
+<div class="mask-box morph-mask">
+  <img src="https://via.placeholder.com/200" alt="Morph Mask">
+</div>
+
+<h2>7. Gradient Mask Animation</h2>
+<div class="mask-box gradient-mask">
+  <img src="https://via.placeholder.com/200" alt="Gradient Mask">
+</div>
+
+<h2>8. Parallax Mask Effect</h2>
+<div class="mask-box parallax-mask"></div>
+
+</body>
+</html>

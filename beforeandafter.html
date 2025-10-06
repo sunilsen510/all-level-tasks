@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS ::before & ::after Animation Tasks</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+
+    h2 {
+      margin-top: 40px;
+    }
+
+    .box {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      background: #fbc015;
+      margin: 20px;
+      display: inline-block;
+      text-align: center;
+      line-height: 150px;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* 1. Basic before content */
+    .before-text::before {
+      content: "👋";
+      position: absolute;
+      top: -20px;
+      left: 10px;
+      font-size: 24px;
+    }
+
+    /* 2. After content */
+    .after-text::after {
+      content: "✅";
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 24px;
+    }
+
+    /* 3. Before image */
+    .before-image::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 50px;
+      height: 50px;
+      background-image: url('https://via.placeholder.com/50');
+      background-size: cover;
+      border-radius: 50%;
+    }
+
+    /* 4. Animated hover before */
+    .hover-before::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      top: 0;
+      left: 0;
+      transition: transform 0.5s;
+      transform: scale(0);
+    }
+
+    .hover-before:hover::before {
+      transform: scale(1);
+    }
+
+    /* 5. Sliding before */
+    .slide-before::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -50px;
+      width: 50px;
+      height: 50px;
+      background: #ff5722;
+      transform: translateY(-50%);
+      animation: slide 2s linear infinite alternate;
+    }
+
+    @keyframes slide {
+      0% { left: -50px; }
+      100% { left: 150px; }
+    }
+
+    /* 6. Floating icon after */
+    .float-after::after {
+      content: "⭐";
+      position: absolute;
+      top: 0;
+      right: 10px;
+      font-size: 24px;
+      animation: float 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(30px); }
+    }
+
+    /* 7. Ribbon before */
+    .ribbon::before {
+      content: "NEW";
+      position: absolute;
+      top: 0;
+      left: -30px;
+      background: #e91e63;
+      color: white;
+      padding: 5px 20px;
+      transform: rotate(-45deg);
+      font-weight: bold;
+    }
+
+    /* 8. Animated overlay before */
+    .overlay-before::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      top: 0;
+      left: 0;
+      animation: overlayAnim 3s infinite alternate;
+    }
+
+    @keyframes overlayAnim {
+      0% { background: rgba(0,0,0,0.1); }
+      50% { background: rgba(0,0,0,0.5); }
+      100% { background: rgba(0,0,0,0.1); }
+    }
+
+    /* 9. Multiple layers before & after */
+    .multi-layer::before {
+      content: "💧";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 24px;
+      animation: float 2s ease-in-out infinite alternate;
+    }
+
+    .multi-layer::after {
+      content: "🔥";
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 24px;
+      animation: float 3s ease-in-out infinite alternate-reverse;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>CSS ::before & ::after Animation Examples</h1>
+
+  <h2>1. Basic before text/icon</h2>
+  <div class="box before-text">Box 1</div>
+
+  <h2>2. After content</h2>
+  <div class="box after-text">Box 2</div>
+
+  <h2>3. Before image</h2>
+  <div class="box before-image">Box 3</div>
+
+  <h2>4. Animated hover before overlay</h2>
+  <div class="box hover-before">Hover Me</div>
+
+  <h2>5. Sliding before element</h2>
+  <div class="box slide-before">Slide</div>
+
+  <h2>6. Floating icon after</h2>
+  <div class="box float-after">Star</div>
+
+  <h2>7. Ribbon before</h2>
+  <div class="box ribbon">Ribbon</div>
+
+  <h2>8. Animated overlay before</h2>
+  <div class="box overlay-before">Overlay</div>
+
+  <h2>9. Multiple layers before & after</h2>
+  <div class="box multi-layer">Multi</div>
+
+</body>
+</html>
